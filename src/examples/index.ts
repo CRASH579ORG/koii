@@ -9,16 +9,7 @@ const app = express();
 const PORT = 3103;
 
 const responseHandler = ({ message }: { message: string }) => (req: Request, res: Response) => {
-  let formattedMessage: string = '';
-
-  if (req.params && req.params.name) {
-    formattedMessage = `${message}${req.params.name}`;
-  }
-
-  return res.send({
-    status: 'success',
-    message: formattedMessage,
-  });
+    throw new Error("STUB");
 };
 
 app.get('/', responseHandler({ message: 'Sample express application' }));
@@ -36,6 +27,5 @@ app.use('/test', stuffRouter);
 app.use(koii);
 
 app.listen(PORT, () => {
-  // eslint-disable-next-line no-console
-  console.log(`Application running on port ${PORT}`);
+    throw new Error("STUB");
 });

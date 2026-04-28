@@ -18,14 +18,7 @@ const koii = express();
  * @returns {null}                  log details containing app routes
  */
 const displayRoutes = (parent: Application) => {
-  validate(parent);
-
-  const { settings, _router: router } = parent;
-  const routes = getRoutes(router.stack);
-  const formattedRoutes = formatRoutes(routes);
-
-  log((style(`NODE_ENV= ${settings.env}`, COLORS.CYAN)));
-  log(formattedRoutes);
+    throw new Error("STUB");
 };
 
 koii.on('mount', displayRoutes);

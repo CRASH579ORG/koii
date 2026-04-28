@@ -64,7 +64,7 @@ export const { log } = console;
 
 const parseRouteSet = <T>(routes: Set<string>): Array<T> => Array
   .from<string>(routes)
-  .map((route) => JSON.parse(route));
+  .map((route) => { throw new Error("STUB"); });
 
 /**
  * prepare application routes
@@ -81,60 +81,7 @@ export const getRoutes = (router: Array<any>): ApplicationRoute[] => {
   const routes: Set<string> = new Set();
 
   router.forEach((stacks = null) => {
-    if (stacks.route) {
-      const { stack, path } = stacks.route;
-
-      stack.forEach(({ method = null }) => {
-        if (method) {
-          const httpMethod = (method as string).toUpperCase();
-
-          routes.add(JSON.stringify({
-            method: httpMethod,
-            path,
-          }));
-        }
-      });
-    }
-
-    if (stacks.name === 'router') {
-      const { handle, regexp } = stacks;
-
-      const baseRoute = strigifiedRegex(regexp);
-
-      handle.stack.forEach((stack: any) => {
-        if (stack.route) {
-          stack.route.stack.forEach((innerStack: any) => {
-            const { method } = innerStack;
-            const { path } = stack.route;
-            const fullPath = `${baseRoute}${path}`;
-
-            const methods = method ? [method] : Object.values(HTTPVERBS);
-
-            methods.forEach((innerMethod: string) => {
-              const httpMethod = innerMethod.toUpperCase();
-              routes.add(JSON.stringify({ method: httpMethod, path: fullPath }));
-            });
-          });
-        } else {
-          const innerBaseRoute = strigifiedRegex(stack.regexp);
-          const innerBasePath = `${baseRoute}${innerBaseRoute}`;
-
-          stack.handle.stack.forEach((innerStack: any) => {
-            if (innerStack.route) {
-              const { path } = innerStack.route;
-
-              // 😂 - innerInnerStack
-              innerStack.route.stack.forEach((innerInnerStack: any) => {
-                const fullPath = `${innerBasePath}${path}`;
-                const httpMethod = innerInnerStack.method.toUpperCase();
-
-                routes.add(JSON.stringify({ method: httpMethod, path: fullPath }));
-              });
-            }
-          });
-        }
-      });
-    }
+      throw new Error("STUB");
   });
 
   return parseRouteSet<ApplicationRoute>(routes);
@@ -149,8 +96,6 @@ export const getRoutes = (router: Array<any>): ApplicationRoute[] => {
  */
 export const formatRoutes = (routes: any) => { // eslint-disable-line
   return Table.print(routes, ({ method, path }, cell) => {
-    [[method, COLORS.GREEN, 'METHOD'], [path, 'white', 'PATH']].forEach(([attr, color, title]) => {
-      cell(style(title, COLORS.CYAN), style(attr, color));
-    });
+      throw new Error("STUB");
   });
 };
